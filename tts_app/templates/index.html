@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI text to speech</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" rel="stylesheet">
+  <style>
+    /* Background gradient */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, #ffb300, #ff6a00, #0d0d0d);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Center container */
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Glassmorphism card */
+    .card {
+      width: 400px;
+      padding: 30px 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgb(110, 60, 12);
+      color: white;
+      text-align: left;
+      transition: 0.3s ease-in-out;
+    }
+
+    /* Icon circle */
+    .icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .wave {
+      font-size: 20px;
+    }
+
+    /* Title text */
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    /* Input field */
+    form input {
+      width: 92%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    form input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Button */
+    form button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ff7a00, #ff4500);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      transform: scale(1.03);
+      background: linear-gradient(90deg, #ff9d00, #ff5a00);
+    }
+
+    /* ===== AUDIO SECTION ===== */
+    .audio-container {
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .audio-container h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 500;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .audio-container audio {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .audio-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .audio-buttons button,
+    .download-btn {
+      flex: 1;
+      padding: 10px 2px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #ff7a00, #ff4500);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      
+    }
+  
+    a{
+        text-decoration: none;
+    }
+    .audio-buttons button:hover,
+    .download-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #ff9d00, #ff5a00);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="icon">
+        <i class="ri-mic-ai-fill wave"></i>
+      </div>
+      <h2>AI text to speech</h2>
+      <form method="POST">
+        {% csrf_token %}
+        <input name="text" type="text" placeholder="Enter text" required>
+        <button type="submit">Generate Audio</button>
+      </form>
+
+      {% if audio_file %}
+      <div class="audio-container">
+        <h3><i class="ri-volume-up-line"></i> Your Audio</h3>
+        <audio id="audioPlayer" controls>
+          <source src="{% static audio_file %}" type="audio/mpeg">
+          Your browser does not support audio.
+        </audio>
+        <div class="audio-buttons">
+          <button onclick="document.getElementById('audioPlayer').play()">
+            <i class="ri-play-circle-fill"></i> Play
+          </button>
+          <a href="{% static audio_file %}" download>
+            <button type="button" class="download-btn">
+              <i class="ri-download-cloud-2-line"></i> Download
+            </button>
+          </a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
